@@ -17,6 +17,10 @@ jobs:
           mkdir -p app/src/main/assets/fonts
           curl --fail --location --retry 3 https://raw.githubusercontent.com/google/fonts/main/ofl/yujisyuku/YujiSyuku-Regular.ttf -o app/src/main/assets/fonts/YujiSyuku-Regular.ttf
           curl --fail --location --retry 3 https://raw.githubusercontent.com/google/fonts/main/ofl/yujisyuku/OFL.txt -o app/src/main/assets/fonts/OFL.txt
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/google/fonts/main/ofl/yomogi/Yomogi-Regular.ttf -o app/src/main/assets/fonts/Yomogi-Regular.ttf
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/google/fonts/main/ofl/yomogi/OFL.txt -o app/src/main/assets/fonts/Yomogi-OFL.txt
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/google/fonts/main/ofl/zenmarugothic/ZenMaruGothic-Bold.ttf -o app/src/main/assets/fonts/ZenMaruGothic-Bold.ttf
+          curl --fail --location --retry 3 https://raw.githubusercontent.com/google/fonts/main/ofl/zenmarugothic/OFL.txt -o app/src/main/assets/fonts/ZenMaruGothic-OFL.txt
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
