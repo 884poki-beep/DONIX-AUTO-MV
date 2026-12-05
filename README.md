@@ -1,1 +1,2 @@
-# DONIX-AUTO-MV
+# DONIX AUTO MV — 0.1 prototype
+Android 8+ / Java / Media3. Select audio and images, enter title, artist and lyrics, generate and save MP4. 1920x1080, 30 fps. Images and lyrics are distributed over the track duration, not beat-synchronized. Six preliminary style presets; cinema, lyric and simple currently share the same base rendering. No AI, automatic transcription, motion effects, project persistence or video preview yet. Image preview only. Build with Gradle 8.9 and Android SDK 35, or GitHub Actions. Debug APK only. Build and device tests have not been performed. Keep the app open during export.
