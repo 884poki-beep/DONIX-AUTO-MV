@@ -22,7 +22,24 @@ jobs:
           curl --fail --location --retry 3 https://raw.githubusercontent.com/google/fonts/main/ofl/zenmarugothic/ZenMaruGothic-Bold.ttf -o app/src/main/assets/fonts/ZenMaruGothic-Bold.ttf
           curl --fail --location --retry 3 https://raw.githubusercontent.com/google/fonts/main/ofl/zenmarugothic/OFL.txt -o app/src/main/assets/fonts/ZenMaruGothic-OFL.txt
       - run: gradle assembleDebug
+      - name: Sign APK with permanent DONIX key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -eu
+          test -n "$KEYSTORE_BASE64" && test -n "$KEYSTORE_PASSWORD" && test -n "$KEY_ALIAS" && test -n "$KEY_PASSWORD"
+          umask 077
+          KS="$RUNNER_TEMP/donix.jks"
+          trap 'rm -f "$KS"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KS"
+          APK_SIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)"
+          mkdir -p signed
+          "$APK_SIGNER" sign --ks "$KS" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD --out signed/DONIX-AUTO-MV.apk app/build/outputs/apk/debug/app-debug.apk
+          "$APK_SIGNER" verify signed/DONIX-AUTO-MV.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: DONIX-AUTO-MV-debug
-          path: app/build/outputs/apk/debug/*.apk
+          name: DONIX-AUTO-MV-signed
+          path: signed/DONIX-AUTO-MV.apk
